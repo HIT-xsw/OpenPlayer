@@ -1,0 +1,36 @@
+{
+  "game": "org.openplayer.stereotanks",
+  "connection": {
+    "host": "127.0.0.1",
+    "port": 5000
+  },
+  "seats": [
+    {
+      "id": "blue-light",
+      "controller": "external-human",
+      "team": "blue",
+      "tank": "LIGHT"
+    },
+    {
+      "id": "blue-heavy",
+      "agent": "org.openplayer.squadmate",
+      "team": "blue",
+      "tank": "HEAVY",
+      "leader": "blue-light"
+    },
+    {
+      "id": "red-light",
+      "agent": "org.openplayer.tank-baseline",
+      "team": "red",
+      "tank": "LIGHT",
+      "leader": "red-heavy"
+    },
+    {
+      "id": "red-heavy",
+      "agent": "org.openplayer.tank-baseline",
+      "team": "red",
+      "tank": "HEAVY",
+      "leader": "red-light"
+    }
+  ]
+}

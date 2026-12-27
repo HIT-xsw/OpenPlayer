@@ -1,0 +1,11 @@
+{
+  "kind": "agent",
+  "id": "demo.abstain",
+  "version": "0.1.0",
+  "protocol": "1.0",
+  "entry": [
+    "python",
+    "main.py"
+  ],
+  "requires": []
+}

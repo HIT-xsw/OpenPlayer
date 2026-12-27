@@ -1,0 +1,11 @@
+{
+  "game": "demo.training",
+  "connection": {},
+  "seats": [
+    {
+      "id": "pilot",
+      "agent": "org.openplayer.squadmate",
+      "leader": "p2"
+    }
+  ]
+}

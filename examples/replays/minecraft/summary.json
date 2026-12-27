@@ -1,0 +1,982 @@
+{
+  "game": "org.openplayer.minecraft-java",
+  "match_id": "260f420e838e9928",
+  "running": false,
+  "recording": false,
+  "seats": [
+    {
+      "id": "leader",
+      "agent": "human",
+      "team": "",
+      "status": "EXTERNAL",
+      "active": null,
+      "active_source": "",
+      "username": "Guide",
+      "leader": "",
+      "control_rev": 0,
+      "view": {},
+      "actions": [],
+      "action_specs": {},
+      "metrics": {
+        "decisions": 0,
+        "rejected": 0,
+        "timeouts": 0,
+        "latency_ms": 0
+      },
+      "error": "",
+      "score": null,
+      "tick": null,
+      "obs_age_ms": null
+    },
+    {
+      "id": "bot",
+      "agent": "org.openplayer.squadmate",
+      "team": "",
+      "status": "ENDED",
+      "active": null,
+      "active_source": "",
+      "username": "OpenMate",
+      "leader": "Guide",
+      "control_rev": 4,
+      "view": {
+        "coop.squad@1": {
+          "leader_ref": "p2",
+          "contact": "visible",
+          "in_range": false,
+          "distance": 6.645
+        },
+        "minecraft.java@1": {
+          "position": [
+            9.87,
+            5,
+            6.472
+          ],
+          "dimension": "overworld",
+          "leader_position": [
+            3.225,
+            5,
+            6.488
+          ],
+          "health": 20,
+          "food": 20,
+          "inventory": {
+            "oak_log": 1
+          },
+          "nearby_players": 1,
+          "moving": false,
+          "digging": false,
+          "target": null
+        },
+        "minecraft.collect@1": {
+          "available": 2,
+          "limit": 3
+        }
+      },
+      "actions": [
+        "coop.follow@1",
+        "coop.rally@1",
+        "coop.hold@1",
+        "minecraft.collect@1"
+      ],
+      "action_specs": {
+        "coop.follow@1": {
+          "requires": [
+            "coop.squad@1"
+          ],
+          "description": "持续跟随配对的玩家",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "target": {
+                "type": "string",
+                "enum": [
+                  "p2"
+                ]
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        "coop.rally@1": {
+          "requires": [
+            "coop.squad@1"
+          ],
+          "timeout_ms": 10000,
+          "description": "在队友三格内稳定停留两次后等待",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "target": {
+                "type": "string",
+                "enum": [
+                  "p2"
+                ]
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        "coop.hold@1": {
+          "requires": [
+            "coop.squad@1"
+          ],
+          "description": "撤销移动与采集并等待下一条命令",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        "minecraft.collect@1": {
+          "timeout_ms": 30000,
+          "requires": [
+            "minecraft.collect@1"
+          ],
+          "description": "仅在授权测试区采集 1 到 3 个橡木原木",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "count": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3
+              }
+            },
+            "required": [
+              "count"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "metrics": {
+        "decisions": 3,
+        "rejected": 0,
+        "timeouts": 0,
+        "latency_ms": 0.47,
+        "p95_ms": 0.48
+      },
+      "error": "",
+      "score": null,
+      "tick": 117,
+      "obs_age_ms": 111
+    }
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "at": "16:11:55",
+      "ms": 0,
+      "seat": "bot",
+      "type": "connect",
+      "source": "",
+      "action": "",
+      "status": "CONNECTING",
+      "reason": "",
+      "detail": {
+        "epoch": 1,
+        "control_rev": 0,
+        "session_id": "88720f17869a70fc"
+      }
+    },
+    {
+      "seq": 2,
+      "at": "16:11:59",
+      "ms": 4783,
+      "seat": "bot",
+      "type": "ready",
+      "source": "",
+      "action": "",
+      "status": "",
+      "reason": "",
+      "detail": {
+        "epoch": 1,
+        "control_rev": 0,
+        "provides": [
+          "coop.squad@1",
+          "minecraft.collect@1",
+          "minecraft.java@1"
+        ],
+        "actions": [
+          "coop.follow@1",
+          "coop.rally@1",
+          "coop.hold@1",
+          "minecraft.collect@1"
+        ]
+      }
+    },
+    {
+      "seq": 11,
+      "at": "16:12:00",
+      "ms": 5543,
+      "seat": "bot",
+      "type": "proposal",
+      "source": "agent",
+      "action": "coop.follow@1",
+      "status": "",
+      "reason": "",
+      "detail": {
+        "epoch": 1,
+        "control_rev": 0,
+        "window_id": "18e7bb6ac8ff936b",
+        "latency_ms": 0.48,
+        "abstain": false,
+        "usage": {}
+      }
+    },
+    {
+      "seq": 12,
+      "at": "16:12:00",
+      "ms": 5543,
+      "seat": "bot",
+      "type": "command",
+      "source": "agent",
+      "action": "coop.follow@1",
+      "status": "",
+      "reason": "",
+      "detail": {
+        "epoch": 1,
+        "control_rev": 0,
+        "command_id": "adce4672424639df",
+        "args": {
+          "target": "p2"
+        },
+        "expected_active_id": null,
+        "window_id": "18e7bb6ac8ff936b",
+        "based_on_seq": 7,
+        "start_within_ms": 3000,
+        "run_timeout_ms": 600000
+      }
+    },
+    {
+      "seq": 13,
+      "at": "16:12:00",
+      "ms": 5545,
+      "seat": "bot",
+      "type": "ack",
+      "source": "agent",
+      "action": "coop.follow@1",
+      "status": "ACCEPTED",
+      "reason": "",
+      "detail": {
+        "epoch": 1,
+        "control_rev": 0,
+        "command_id": "adce4672424639df"
+      }
+    },
+    {
+      "seq": 14,
+      "at": "16:12:00",
+      "ms": 5545,
+      "seat": "bot",
+      "type": "event",
+      "source": "",
+      "action": "coop.follow@1",
+      "status": "",
+      "reason": "PATH_STARTED",
+      "detail": {
+        "epoch": 1,
+        "control_rev": 0,
+        "command_id": "adce4672424639df"
+      }
+    },
+    {
+      "seq": 29,
+      "at": "16:12:02",
+      "ms": 7232,
+      "seat": "bot",
+      "type": "event",
+      "source": "",
+      "action": "coop.follow@1",
+      "status": "",
+      "reason": "PATH_STARTED",
+      "detail": {
+        "epoch": 1,
+        "control_rev": 0,
+        "command_id": "adce4672424639df"
+      }
+    },
+    {
+      "seq": 33,
+      "at": "16:12:02",
+      "ms": 7687,
+      "seat": "bot",
+      "type": "control",
+      "source": "owner",
+      "action": "hold",
+      "status": "",
+      "reason": "",
+      "detail": {
+        "epoch": 1,
+        "control_rev": 0
+      }
+    },
+    {
+      "seq": 34,
+      "at": "16:12:02",
+      "ms": 7688,
+      "seat": "bot",
+      "type": "result",
+      "source": "agent",
+      "action": "coop.follow@1",
+      "status": "CANCELLED",
+      "reason": "INTERRUPTED",
+      "detail": {
+        "epoch": 1,
+        "control_rev": 0,
+        "command_id": "adce4672424639df",
+        "evidence": {
+          "position": [
+            7.682,
+            5,
+            8.495
+          ]
+        }
+      }
+    },
+    {
+      "seq": 35,
+      "at": "16:12:02",
+      "ms": 7689,
+      "seat": "bot",
+      "type": "released",
+      "source": "",
+      "action": "",
+      "status": "",
+      "reason": "",
+      "detail": {
+        "epoch": 1,
+        "control_rev": 0,
+        "new_rev": 1,
+        "request_id": "648af0d25dfea03b",
+        "active": null
+      }
+    },
+    {
+      "seq": 36,
+      "at": "16:12:02",
+      "ms": 7689,
+      "seat": "bot",
+      "type": "command",
+      "source": "owner",
+      "action": "coop.hold@1",
+      "status": "",
+      "reason": "",
+      "detail": {
+        "epoch": 1,
+        "control_rev": 1,
+        "command_id": "3c6eca78dcd2e1a6",
+        "args": {},
+        "expected_active_id": null,
+        "window_id": null,
+        "based_on_seq": 24,
+        "start_within_ms": 3000,
+        "run_timeout_ms": 600000
+      }
+    },
+    {
+      "seq": 37,
+      "at": "16:12:02",
+      "ms": 7690,
+      "seat": "bot",
+      "type": "ack",
+      "source": "owner",
+      "action": "coop.hold@1",
+      "status": "ACCEPTED",
+      "reason": "",
+      "detail": {
+        "epoch": 1,
+        "control_rev": 1,
+        "command_id": "3c6eca78dcd2e1a6"
+      }
+    },
+    {
+      "seq": 38,
+      "at": "16:12:02",
+      "ms": 7690,
+      "seat": "bot",
+      "type": "result",
+      "source": "owner",
+      "action": "coop.hold@1",
+      "status": "SUCCEEDED",
+      "reason": "HOLDING",
+      "detail": {
+        "epoch": 1,
+        "control_rev": 1,
+        "command_id": "3c6eca78dcd2e1a6",
+        "evidence": {
+          "position": [
+            7.682,
+            5,
+            8.495
+          ]
+        }
+      }
+    },
+    {
+      "seq": 51,
+      "at": "16:12:04",
+      "ms": 9124,
+      "seat": "bot",
+      "type": "control",
+      "source": "owner",
+      "action": "resume",
+      "status": "",
+      "reason": "",
+      "detail": {
+        "epoch": 1,
+        "control_rev": 1
+      }
+    },
+    {
+      "seq": 53,
+      "at": "16:12:04",
+      "ms": 9125,
+      "seat": "bot",
+      "type": "proposal",
+      "source": "agent",
+      "action": "coop.follow@1",
+      "status": "",
+      "reason": "",
+      "detail": {
+        "epoch": 1,
+        "control_rev": 1,
+        "window_id": "efdb1ca8f119f1f0",
+        "latency_ms": 0.41,
+        "abstain": false,
+        "usage": {}
+      }
+    },
+    {
+      "seq": 54,
+      "at": "16:12:04",
+      "ms": 9125,
+      "seat": "bot",
+      "type": "command",
+      "source": "agent",
+      "action": "coop.follow@1",
+      "status": "",
+      "reason": "",
+      "detail": {
+        "epoch": 1,
+        "control_rev": 1,
+        "command_id": "eea3f3b1f7bd2c3e",
+        "args": {
+          "target": "p2"
+        },
+        "expected_active_id": null,
+        "window_id": "efdb1ca8f119f1f0",
+        "based_on_seq": 36,
+        "start_within_ms": 3000,
+        "run_timeout_ms": 600000
+      }
+    },
+    {
+      "seq": 55,
+      "at": "16:12:04",
+      "ms": 9126,
+      "seat": "bot",
+      "type": "ack",
+      "source": "agent",
+      "action": "coop.follow@1",
+      "status": "ACCEPTED",
+      "reason": "",
+      "detail": {
+        "epoch": 1,
+        "control_rev": 1,
+        "command_id": "eea3f3b1f7bd2c3e"
+      }
+    },
+    {
+      "seq": 56,
+      "at": "16:12:04",
+      "ms": 9126,
+      "seat": "bot",
+      "type": "event",
+      "source": "",
+      "action": "coop.follow@1",
+      "status": "",
+      "reason": "PATH_STARTED",
+      "detail": {
+        "epoch": 1,
+        "control_rev": 1,
+        "command_id": "eea3f3b1f7bd2c3e"
+      }
+    },
+    {
+      "seq": 61,
+      "at": "16:12:04",
+      "ms": 9611,
+      "seat": "bot",
+      "type": "control",
+      "source": "owner",
+      "action": "minecraft.collect@1",
+      "status": "",
+      "reason": "",
+      "detail": {
+        "epoch": 1,
+        "control_rev": 1
+      }
+    },
+    {
+      "seq": 62,
+      "at": "16:12:04",
+      "ms": 9612,
+      "seat": "bot",
+      "type": "result",
+      "source": "agent",
+      "action": "coop.follow@1",
+      "status": "CANCELLED",
+      "reason": "INTERRUPTED",
+      "detail": {
+        "epoch": 1,
+        "control_rev": 1,
+        "command_id": "eea3f3b1f7bd2c3e",
+        "evidence": {
+          "position": [
+            7.017,
+            5,
+            8.3
+          ]
+        }
+      }
+    },
+    {
+      "seq": 63,
+      "at": "16:12:04",
+      "ms": 9612,
+      "seat": "bot",
+      "type": "released",
+      "source": "",
+      "action": "",
+      "status": "",
+      "reason": "",
+      "detail": {
+        "epoch": 1,
+        "control_rev": 1,
+        "new_rev": 2,
+        "request_id": "a8ff36f594ba4e78",
+        "active": null
+      }
+    },
+    {
+      "seq": 64,
+      "at": "16:12:04",
+      "ms": 9612,
+      "seat": "bot",
+      "type": "command",
+      "source": "owner",
+      "action": "minecraft.collect@1",
+      "status": "",
+      "reason": "",
+      "detail": {
+        "epoch": 1,
+        "control_rev": 2,
+        "command_id": "a3112dd89327c075",
+        "args": {
+          "count": 3
+        },
+        "expected_active_id": null,
+        "window_id": null,
+        "based_on_seq": 40,
+        "start_within_ms": 3000,
+        "run_timeout_ms": 30000
+      }
+    },
+    {
+      "seq": 65,
+      "at": "16:12:04",
+      "ms": 9613,
+      "seat": "bot",
+      "type": "ack",
+      "source": "owner",
+      "action": "minecraft.collect@1",
+      "status": "ACCEPTED",
+      "reason": "",
+      "detail": {
+        "epoch": 1,
+        "control_rev": 2,
+        "command_id": "a3112dd89327c075"
+      }
+    },
+    {
+      "seq": 66,
+      "at": "16:12:04",
+      "ms": 9613,
+      "seat": "bot",
+      "type": "event",
+      "source": "",
+      "action": "minecraft.collect@1",
+      "status": "",
+      "reason": "PATH_STARTED",
+      "detail": {
+        "epoch": 1,
+        "control_rev": 2,
+        "command_id": "a3112dd89327c075"
+      }
+    },
+    {
+      "seq": 73,
+      "at": "16:12:05",
+      "ms": 10272,
+      "seat": "bot",
+      "type": "event",
+      "source": "",
+      "action": "minecraft.collect@1",
+      "status": "",
+      "reason": "DIG_STARTED",
+      "detail": {
+        "epoch": 1,
+        "control_rev": 2,
+        "command_id": "a3112dd89327c075",
+        "target": [
+          4,
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "seq": 99,
+      "at": "16:12:08",
+      "ms": 13287,
+      "seat": "bot",
+      "type": "event",
+      "source": "",
+      "action": "minecraft.collect@1",
+      "status": "",
+      "reason": "PATH_STARTED",
+      "detail": {
+        "epoch": 1,
+        "control_rev": 2,
+        "command_id": "a3112dd89327c075"
+      }
+    },
+    {
+      "seq": 105,
+      "at": "16:12:09",
+      "ms": 13919,
+      "seat": "bot",
+      "type": "control",
+      "source": "owner",
+      "action": "rally",
+      "status": "",
+      "reason": "",
+      "detail": {
+        "epoch": 1,
+        "control_rev": 2
+      }
+    },
+    {
+      "seq": 106,
+      "at": "16:12:09",
+      "ms": 13920,
+      "seat": "bot",
+      "type": "result",
+      "source": "owner",
+      "action": "minecraft.collect@1",
+      "status": "CANCELLED",
+      "reason": "INTERRUPTED",
+      "detail": {
+        "epoch": 1,
+        "control_rev": 2,
+        "command_id": "a3112dd89327c075",
+        "evidence": {
+          "position": [
+            4.642,
+            5,
+            9.516
+          ],
+          "inventory_delta": 1,
+          "dug": 1,
+          "pickups": 1,
+          "collected": 1
+        }
+      }
+    },
+    {
+      "seq": 107,
+      "at": "16:12:09",
+      "ms": 13921,
+      "seat": "bot",
+      "type": "released",
+      "source": "",
+      "action": "",
+      "status": "",
+      "reason": "",
+      "detail": {
+        "epoch": 1,
+        "control_rev": 2,
+        "new_rev": 3,
+        "request_id": "586914e490092f6b",
+        "active": null
+      }
+    },
+    {
+      "seq": 108,
+      "at": "16:12:09",
+      "ms": 13921,
+      "seat": "bot",
+      "type": "command",
+      "source": "owner",
+      "action": "coop.rally@1",
+      "status": "",
+      "reason": "",
+      "detail": {
+        "epoch": 1,
+        "control_rev": 3,
+        "command_id": "9ad0f14796addfe3",
+        "args": {
+          "target": "p2"
+        },
+        "expected_active_id": null,
+        "window_id": null,
+        "based_on_seq": 76,
+        "start_within_ms": 3000,
+        "run_timeout_ms": 10000
+      }
+    },
+    {
+      "seq": 109,
+      "at": "16:12:09",
+      "ms": 13922,
+      "seat": "bot",
+      "type": "ack",
+      "source": "owner",
+      "action": "coop.rally@1",
+      "status": "ACCEPTED",
+      "reason": "",
+      "detail": {
+        "epoch": 1,
+        "control_rev": 3,
+        "command_id": "9ad0f14796addfe3"
+      }
+    },
+    {
+      "seq": 110,
+      "at": "16:12:09",
+      "ms": 13922,
+      "seat": "bot",
+      "type": "event",
+      "source": "",
+      "action": "coop.rally@1",
+      "status": "",
+      "reason": "PATH_STARTED",
+      "detail": {
+        "epoch": 1,
+        "control_rev": 3,
+        "command_id": "9ad0f14796addfe3"
+      }
+    },
+    {
+      "seq": 126,
+      "at": "16:12:10",
+      "ms": 15725,
+      "seat": "bot",
+      "type": "result",
+      "source": "owner",
+      "action": "coop.rally@1",
+      "status": "SUCCEEDED",
+      "reason": "ARRIVED",
+      "detail": {
+        "epoch": 1,
+        "control_rev": 3,
+        "command_id": "9ad0f14796addfe3",
+        "evidence": {
+          "position": [
+            9.806,
+            5,
+            6.492
+          ],
+          "obs_seq": [
+            90,
+            91
+          ],
+          "in_range": true
+        }
+      }
+    },
+    {
+      "seq": 127,
+      "at": "16:12:10",
+      "ms": 15753,
+      "seat": "bot",
+      "type": "control",
+      "source": "owner",
+      "action": "resume",
+      "status": "",
+      "reason": "",
+      "detail": {
+        "epoch": 1,
+        "control_rev": 3
+      }
+    },
+    {
+      "seq": 129,
+      "at": "16:12:10",
+      "ms": 15755,
+      "seat": "bot",
+      "type": "proposal",
+      "source": "agent",
+      "action": "coop.follow@1",
+      "status": "",
+      "reason": "",
+      "detail": {
+        "epoch": 1,
+        "control_rev": 3,
+        "window_id": "47acf63cb17576ec",
+        "latency_ms": 0.47,
+        "abstain": false,
+        "usage": {}
+      }
+    },
+    {
+      "seq": 130,
+      "at": "16:12:10",
+      "ms": 15755,
+      "seat": "bot",
+      "type": "command",
+      "source": "agent",
+      "action": "coop.follow@1",
+      "status": "",
+      "reason": "",
+      "detail": {
+        "epoch": 1,
+        "control_rev": 3,
+        "command_id": "71f4001cc2a3b558",
+        "args": {
+          "target": "p2"
+        },
+        "expected_active_id": null,
+        "window_id": "47acf63cb17576ec",
+        "based_on_seq": 91,
+        "start_within_ms": 3000,
+        "run_timeout_ms": 600000
+      }
+    },
+    {
+      "seq": 131,
+      "at": "16:12:10",
+      "ms": 15756,
+      "seat": "bot",
+      "type": "ack",
+      "source": "agent",
+      "action": "coop.follow@1",
+      "status": "ACCEPTED",
+      "reason": "",
+      "detail": {
+        "epoch": 1,
+        "control_rev": 3,
+        "command_id": "71f4001cc2a3b558"
+      }
+    },
+    {
+      "seq": 146,
+      "at": "16:12:12",
+      "ms": 17557,
+      "seat": "bot",
+      "type": "control",
+      "source": "owner",
+      "action": "stop",
+      "status": "",
+      "reason": "",
+      "detail": {
+        "epoch": 1,
+        "control_rev": 3
+      }
+    },
+    {
+      "seq": 148,
+      "at": "16:12:12",
+      "ms": 17558,
+      "seat": "bot",
+      "type": "event",
+      "source": "",
+      "action": "coop.follow@1",
+      "status": "",
+      "reason": "PATH_STARTED",
+      "detail": {
+        "epoch": 1,
+        "control_rev": 3,
+        "command_id": "71f4001cc2a3b558"
+      }
+    },
+    {
+      "seq": 149,
+      "at": "16:12:12",
+      "ms": 17561,
+      "seat": "bot",
+      "type": "result",
+      "source": "agent",
+      "action": "coop.follow@1",
+      "status": "CANCELLED",
+      "reason": "STOPPED",
+      "detail": {
+        "epoch": 1,
+        "control_rev": 3,
+        "command_id": "71f4001cc2a3b558",
+        "evidence": {
+          "position": [
+            9.87,
+            5,
+            6.472
+          ]
+        }
+      }
+    },
+    {
+      "seq": 150,
+      "at": "16:12:12",
+      "ms": 17561,
+      "seat": "bot",
+      "type": "released",
+      "source": "",
+      "action": "",
+      "status": "",
+      "reason": "",
+      "detail": {
+        "epoch": 1,
+        "control_rev": 3,
+        "new_rev": 4,
+        "request_id": "43d76b94e04632d1",
+        "active": null
+      }
+    },
+    {
+      "seq": 162,
+      "at": "16:12:14",
+      "ms": 19008,
+      "seat": "bot",
+      "type": "disconnect",
+      "source": "",
+      "action": "",
+      "status": "ENDED",
+      "reason": "",
+      "detail": {
+        "epoch": 1,
+        "control_rev": 4,
+        "score": null
+      }
+    }
+  ],
+  "replay": false,
+  "counts": {
+    "connect": 1,
+    "ready": 1,
+    "observation": 117,
+    "decision_request": 3,
+    "proposal": 3,
+    "command": 6,
+    "ack": 6,
+    "event": 8,
+    "control": 6,
+    "result": 6,
+    "released": 4,
+    "disconnect": 1
+  },
+  "duration_ms": 19011,
+  "sha256": "b6556f63f67f397d69b9d6f16ae4c59a82260a314c218c28f0856261e4d3e23d"
+}

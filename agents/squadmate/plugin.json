@@ -1,0 +1,21 @@
+{
+  "kind": "agent",
+  "id": "org.openplayer.squadmate",
+  "version": "0.1.0",
+  "protocol": "1.0",
+  "entry": [
+    "python",
+    "main.py"
+  ],
+  "requires": [
+    "coop.squad@1"
+  ],
+  "optional": [
+    "minecraft.collect@1",
+    "stereotanks.guard@1"
+  ],
+  "fixtures": [
+    "fixtures/visible.jsonl",
+    "fixtures/lost.jsonl"
+  ]
+}

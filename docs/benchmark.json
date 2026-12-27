@@ -1,0 +1,70 @@
+{
+  "match_id": "715f4bb0408b36d2",
+  "events_sha256": "f911d78abcd0caf4f608d6c970177cfc679e9b43ccb8af79e1fbc15ed1563a14",
+  "tick_stats": {
+    "blue-light": {
+      "epoch": 1,
+      "control_rev": 1,
+      "samples": 1010,
+      "skipped_ticks": 0,
+      "warnings": 0,
+      "callback_ms": {
+        "p50": 0.546,
+        "p95": 0.761,
+        "p99": 1.005,
+        "p100": 70.103
+      },
+      "session_id": "2709436b9a70bcb1",
+      "seq": 1016
+    },
+    "red-heavy": {
+      "epoch": 1,
+      "control_rev": 1,
+      "samples": 1010,
+      "skipped_ticks": 0,
+      "warnings": 0,
+      "callback_ms": {
+        "p50": 0.557,
+        "p95": 0.773,
+        "p99": 1.034,
+        "p100": 32.283
+      },
+      "session_id": "2ee6741965aa43e2",
+      "seq": 1016
+    },
+    "blue-heavy": {
+      "epoch": 1,
+      "control_rev": 1,
+      "samples": 1010,
+      "skipped_ticks": 0,
+      "warnings": 0,
+      "callback_ms": {
+        "p50": 0.538,
+        "p95": 0.818,
+        "p99": 1.22,
+        "p100": 33.816
+      },
+      "session_id": "be1b895544dd9b62",
+      "seq": 1016
+    },
+    "red-light": {
+      "epoch": 1,
+      "control_rev": 1,
+      "samples": 1010,
+      "skipped_ticks": 0,
+      "warnings": 0,
+      "callback_ms": {
+        "p50": 0.56,
+        "p95": 0.774,
+        "p99": 0.983,
+        "p100": 64.666
+      },
+      "session_id": "b089d015d33a72f1",
+      "seq": 1016
+    }
+  },
+  "broadcast_warnings": [
+    "[15:57:59:7831 WRN] Game state broadcast took longer than expected! Tick: 1, 229/100 ms",
+    "[15:59:12:6297 WRN] Game state broadcast took longer than expected! Tick: 725, 105/100 ms"
+  ]
+}

@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.png binary
+*.gif binary
+*.zip binary
+# Recorded event streams are verified byte for byte against summary.json.
+*.jsonl -text whitespace=cr-at-eol

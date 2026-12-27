@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>OpenPlayer 控制台</title>
+  <link rel="stylesheet" href="/console.css">
+  <script defer src="/profiles.js"></script>
+  <script defer src="/console.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap head">
+      <a class="brand" href="#room" aria-label="OpenPlayer 房间">
+        <svg width="33" height="33" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M18 2 33 10.5V25L18 34 3 25V10.5Z" fill="#2259d6"/>
+          <path d="M12 11.5 24 18 12 25ZM23.5 10 27 12V16L23.5 14Z" fill="white"/>
+        </svg>OpenPlayer
+      </a>
+      <nav aria-label="控制台">
+        <a href="#room" data-icon="room">房间</a>
+        <a href="#events" data-icon="events">时间线</a>
+        <a href="#review" data-icon="review">对局复盘</a>
+      </nav>
+      <div class="actions">
+        <span id="transport" class="dot" role="status">连接中</span>
+        <div id="emergency"></div>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="offline" role="alert" hidden>本地 Host 连接中断，正在重试。页面状态可能已过期，请通过本地 CLI 确认控制状态。</div>
+    <div id="loading" class="empty">正在读取本地房间…</div>
+    <div id="app" hidden>
+      <div class="match">
+        <div>
+          <div class="row"><h1 id="game"></h1><span id="phase" class="tag"></span></div>
+          <div class="meta"><span id="plugin"></span><span id="match"></span></div>
+        </div>
+        <button id="export" data-icon="download">导出脱敏记录</button>
+      </div>
+      <section class="panel" id="playback" aria-label="只读日志回放" hidden>
+        <button class="primary" id="play">播放</button>
+        <span id="elapsed"></span>
+        <input id="seek" type="range" min="0" step="1" aria-label="回放进度">
+        <span id="duration"></span>
+        <button id="rewind">回到开头</button>
+      </section>
+      <section id="room" aria-label="房间">
+        <aside class="panel roster">
+          <div class="section-title"><h2>房间席位</h2><span id="members"></span></div>
+          <div id="seats"></div>
+          <div id="agent-summary"></div>
+        </aside>
+        <article class="panel desk" aria-label="席位控制">
+          <div class="hero">
+            <svg id="figure" viewBox="0 0 330 180" fill="none" aria-hidden="true">
+              <defs>
+                <pattern id="grid" patternUnits="userSpaceOnUse" width="50" height="25">
+                  <path d="M0 0 50 25M50 0 0 25" stroke="#99ceff" stroke-opacity=".22"/>
+                </pattern>
+                <linearGradient id="shell" x2=".85" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#85bbff"/></linearGradient>
+                <linearGradient id="visor" x2=".4" y2="1"><stop stop-color="#12285d"/><stop offset="1" stop-color="#205096"/></linearGradient>
+              </defs>
+              <path fill="url(#grid)" d="M0 0h330v180H0z"/>
+              <g stroke="#75d4ff">
+                <path d="m28 91 125-63 125 63-125 63Z" stroke-opacity=".55" stroke-dasharray="4 5"/>
+                <path d="m140 131 8 4 22-11m60-77 9-5 11 6M58 68l11-6" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="m192 93 75 37-25 13" stroke-opacity=".65"/>
+              </g>
+              <g id="signal" stroke="#69f4db" stroke-linejoin="round">
+                <path d="m231 79-92 46" stroke-width="3" stroke-dasharray="4 5"/>
+                <ellipse cx="241" cy="74" rx="25" ry="12" fill="#61e4ff" fill-opacity=".18"/>
+                <ellipse cx="241" cy="74" rx="10" ry="5" fill="#91ffdf"/>
+                <path d="M241 68c-3-7-15-16-15-26a15 15 0 0 1 30 0c0 10-12 19-15 26Z" fill="#69f4db"/>
+                <circle cx="241" cy="42" r="6.5" fill="#163d76" stroke="none"/>
+              </g>
+              <g transform="translate(125 81)">
+                <ellipse cy="46" rx="64" ry="28" stroke="#85c9ff" stroke-opacity=".8"/>
+                <ellipse cy="46" rx="52" ry="22" fill="#5388ff" fill-opacity=".4" stroke="#74c5ff"/>
+                <ellipse cy="46" rx="30" ry="10" fill="#091c4e" fill-opacity=".7"/>
+                <g transform="rotate(-5)">
+                  <path d="M0-31v-13" stroke="#83c7fa" stroke-width="4"/>
+                  <circle cy="-47" r="6" fill="#77fff5"/>
+                  <rect x="-25" y="8" width="50" height="28" rx="14" fill="#608ed5"/>
+                  <rect x="-20" y="10" width="46" height="26" rx="13" fill="url(#shell)"/>
+                  <path d="M1 20h13" stroke="#224fa8" stroke-width="4" stroke-linecap="round"/>
+                  <rect x="-43" y="-18" width="89" height="22" rx="9" fill="#5c9ce8"/>
+                  <rect x="-37" y="-35" width="74" height="51" rx="19" fill="#568ddc"/>
+                  <rect x="-30" y="-35" width="70" height="51" rx="19" fill="url(#shell)"/>
+                  <rect x="-19" y="-26" width="55" height="32" rx="14" fill="url(#visor)" stroke="white" stroke-width="1.5"/>
+                  <path d="M0-15v8m19-8v8" stroke="#78f9ff" stroke-linecap="round" stroke-width="6"/>
+                  <rect x="-40" y="7" width="13" height="22" rx="6" fill="url(#shell)" transform="rotate(20 -40 7)"/>
+                  <rect x="28" y="11" width="13" height="22" rx="6" fill="url(#shell)" transform="rotate(-20 28 11)"/>
+                </g>
+              </g>
+            </svg>
+            <div id="identity"></div>
+          </div>
+          <div class="deck">
+            <div id="readings"></div>
+            <div id="notice"></div>
+            <div id="controls"></div>
+            <div id="tools"></div>
+          </div>
+        </article>
+      </section>
+      <section id="map" class="panel" hidden>
+        <div class="section-title"><h2 id="map-title"></h2><span id="map-stats"></span></div>
+        <canvas id="board" aria-label="当前席位的观测图"></canvas>
+        <div id="legend"></div>
+        <p id="caption"></p>
+      </section>
+      <section id="timeline" class="panel">
+        <div class="section-title">
+          <h2 id="timeline-title">最近事件</h2>
+          <a class="link" id="more" href="#events" data-icon="next">全部时间线</a>
+          <button id="freeze" hidden>暂停更新</button>
+        </div>
+        <div class="filters" hidden>
+          <select aria-label="筛选席位" id="filter-seat"></select>
+          <select aria-label="筛选事件" id="filter-kind">
+            <option value="">全部事件</option>
+            <option value="decision">决策与提议</option>
+            <option value="task">指令与执行</option>
+            <option value="problem">拒绝与异常</option>
+          </select>
+          <input id="search" type="search" placeholder="搜索动作、任务 ID 或原因" aria-label="搜索事件">
+          <button class="link" id="clear">清空筛选</button>
+        </div>
+        <div id="log"></div>
+        <div class="foot" id="log-info"></div>
+      </section>
+      <section id="review" class="panel" aria-label="对局复盘" hidden></section>
+    </div>
+  </main>
+  <dialog id="drawer" aria-labelledby="drawer-title">
+    <div class="section-title"><h2 id="drawer-title"></h2><button data-icon="close" id="close" aria-label="关闭"></button></div>
+    <div id="content"></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

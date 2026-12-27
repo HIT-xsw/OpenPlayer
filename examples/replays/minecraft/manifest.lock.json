@@ -1,0 +1,75 @@
+{
+  "match_id": "260f420e838e9928",
+  "scenario": {
+    "game": "org.openplayer.minecraft-java",
+    "connection": {
+      "host": "127.0.0.1",
+      "port": 25578,
+      "allow_collect": true
+    },
+    "seats": [
+      {
+        "id": "leader",
+        "username": "Guide",
+        "controller": "external-human"
+      },
+      {
+        "id": "bot",
+        "username": "OpenMate",
+        "leader": "Guide",
+        "agent": "org.openplayer.squadmate"
+      }
+    ]
+  },
+  "plugins": {
+    "org.openplayer.minecraft-java": {
+      "kind": "game",
+      "id": "org.openplayer.minecraft-java",
+      "version": "0.1.0",
+      "protocol": "1.0",
+      "provides": [
+        "coop.squad@1",
+        "minecraft.java@1",
+        "minecraft.collect@1"
+      ],
+      "requires": null,
+      "entry": [
+        "node",
+        "main.js"
+      ],
+      "schema_sha256": "140237636102f69ed0e3265f6a211a56095d55d6d8f633806e5d87c0f5c6936d"
+    },
+    "org.openplayer.squadmate": {
+      "kind": "agent",
+      "id": "org.openplayer.squadmate",
+      "version": "0.1.0",
+      "protocol": "1.0",
+      "provides": null,
+      "requires": [
+        "coop.squad@1"
+      ],
+      "entry": [
+        "python",
+        "main.py"
+      ],
+      "schema_sha256": "e3e3fbe3315eacec87973832d3ea8de69cdd9d479172dda06865d7aaf7f3ad0c"
+    }
+  },
+  "initial_handshake": {
+    "bot": {
+      "epoch": 1,
+      "provides": [
+        "coop.squad@1",
+        "minecraft.collect@1",
+        "minecraft.java@1"
+      ],
+      "actions": [
+        "coop.follow@1",
+        "coop.rally@1",
+        "coop.hold@1",
+        "minecraft.collect@1"
+      ],
+      "status": "ready"
+    }
+  }
+}

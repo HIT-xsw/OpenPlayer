@@ -1,0 +1,13 @@
+{
+  "kind": "agent",
+  "id": "org.openplayer.tank-baseline",
+  "version": "0.1.0",
+  "protocol": "1.0",
+  "entry": [
+    "python",
+    "main.py"
+  ],
+  "requires": [
+    "stereotanks.guard@1"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "kind": "agent",
+  "id": "org.openplayer.tool-caller",
+  "version": "0.1.0",
+  "protocol": "1.0",
+  "entry": [
+    "python",
+    "main.py"
+  ],
+  "requires": [],
+  "decision_limit": {"key":"max_calls","default":10},
+  "env": [
+    "OPENPLAYER_API_KEY"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "endpoint": {
+        "type": "string",
+        "pattern": "^(https://|http://(127\\.0\\.0\\.1|localhost)(:|/))"
+      },
+      "model": {
+        "type": "string"
+      },
+      "goal": {
+        "type": "string"
+      },
+      "max_calls": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 1000
+      },
+      "dry_run": {
+        "type": "boolean"
+      }
+    },
+    "additionalProperties": false
+  }
+}

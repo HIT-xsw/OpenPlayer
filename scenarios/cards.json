@@ -1,0 +1,20 @@
+{
+  "game": "demo.cards",
+  "seats": [
+    {
+      "id": "p0",
+      "index": 0,
+      "agent": "demo.cards-player"
+    },
+    {
+      "id": "p1",
+      "index": 1,
+      "agent": "demo.cards-player"
+    },
+    {
+      "id": "p2",
+      "index": 2,
+      "agent": "demo.cards-player"
+    }
+  ]
+}

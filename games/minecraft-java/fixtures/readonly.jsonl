@@ -1,0 +1,5 @@
+{"type":"listening","host":"127.0.0.1","port":25609,"version":"1.16.5","corner":false}
+{"type":"ready","provides":["coop.squad@1","minecraft.java@1"],"control_rev":0}
+{"type":"observation","obs_seq":1,"view":{"coop.squad@1":{"leader_ref":"p2","contact":"unavailable","in_range":null,"distance":null},"minecraft.java@1":{"position":[4.5,5,6.5],"dimension":"overworld","health":20,"food":20,"inventory":{"oak_log":0},"nearby_players":0,"moving":false,"digging":false,"target":null}}}
+{"type":"ack","command_id":"a","status":"REJECTED","reason":"NOT_AUTHORIZED"}
+{"type":"ended","reason":"CLOSED"}

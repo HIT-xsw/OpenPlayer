@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>OpenPlayer · 两款游戏实测回放</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fc;color:#0e2646;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main,header>div{max-width:1112px;margin:auto;padding:0 24px}header{background:white;border-bottom:1px solid #dae2ef}
+header>div,.row,.controls,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header>div{min-height:70px}b{font-weight:700}.brand{font-size:22px;letter-spacing:-.6px}.logo{color:#2357db;margin-right:9px}
+small,footer,.dim{font-size:13px;color:#566b88}nav{justify-content:start;gap:5px}button,select{border:1px solid #d5dfef;border-radius:8px;padding:9px 14px;background:white;color:#193c6a;cursor:pointer;font:inherit;font-size:14px}
+button:hover,select:hover{background:#e8effb}nav button{border:0}nav button[aria-pressed=true],#play{background:#2058dd;color:white;font-weight:650}
+h1{font-size:29px;letter-spacing:-.5px;margin:0 0 5px}h2{font-size:16px;margin:0}#title{margin:30px 0 20px}.stage{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(295px,1fr);gap:18px}
+article,.controls{background:white;border:1px solid #dce5f3;border-radius:16px;overflow:hidden;box-shadow:0 3px 9px #0b2a5205}
+article>.row,.foot{padding:16px 20px}.foot{min-height:56px;color:#4c6180;font-size:14px}canvas{display:block;width:100%;height:clamp(300px,45vh,470px);background:#152f50}
+#feed{overflow:auto;padding:0 10px;height:clamp(300px,45vh,470px)}#feed button{display:flex;align-items:center;text-align:left;width:100%;gap:10px;padding:14px 8px;border:none;border-bottom:1px solid #eaf0f9;border-radius:0}
+#feed button:first-child{background:#edf4ff}time{font-variant-numeric:tabular-nums;font-size:13px;color:#5b7394}#feed span{margin-left:auto;font-size:12px;color:#357160}
+#stats{font-weight:600;color:#2055be;font-size:14px}.controls{margin:18px 0;padding:17px 20px;gap:16px}input{flex:auto;min-width:90px;accent-color:#2158de;cursor:pointer}
+#play{min-width:80px}footer{padding:0 3px 22px}#note{max-width:750px}.tag{border-radius:6px;padding:4px 9px;background:#eaf2ff;color:#2456b9;font-size:13px}
+@media(max-width:740px){.stage{grid-template-columns:1fr}main,header>div{padding:0 13px}header>div{padding:10px 14px}h1{font-size:23px}#title{margin:18px 0}.controls{padding:12px;gap:8px}input{width:100%;order:-1}#feed{height:218px}canvas{height:300px}#log{order:3}.stage{display:contents}footer{margin-top:18px}}
+@media(max-width:740px){main{display:flex;flex-direction:column}.controls{order:2}.controls button{padding:8px 10px}#log{order:3}footer{order:4}#feed{height:auto;max-height:235px}#title{order:0}.tag{display:none}}
+</style></head><body>
+<header><div><b class="brand"><span class="logo">⬢</span>OpenPlayer</b><nav><button id="mc">Minecraft Java</button><button id="st">StereoTanks</button></nav><span class="tag">本机实测 · 只读回放</span></div></header>
+<main>
+<div class="row" id="title"><div><h1 id="heading"></h1><div id="note" class="dim"></div></div><select id="seat" aria-label="查看席位"></select></div>
+<div class="stage">
+<article><div class="row"><h2 id="mapTitle">席位视野</h2><span id="stats"></span></div><canvas id="board" aria-label="可见状态地图"></canvas><div id="caption" class="foot"></div></article>
+<article id="log"><div class="row"><h2>指令与结果</h2><small id="tick"></small></div><div id="feed"></div><div class="foot" id="badge"></div></article>
+</div>
+<div class="controls"><button id="play">播放</button><button id="home">回到开头</button><input id="seek" type="range" min="0" step="1" value="0" aria-label="回放进度"><time id="clock"></time><select id="rate" aria-label="播放倍率"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
+<footer>蓝色为本席，绿色为队友。仅显示该席位实际收到的观测。回放从首帧开始，略去连接等待。点击事件可定位时间。<br>数据来自两个本地服务端。Minecraft 的领队由独立协议客户端操控，坦克为四 Bot 对战。画面为观测重绘。</footer>
+</main>
+<script>
+/*PROFILES*/
+const runs=/*RECORDINGS*/;
+const $=id=>document.getElementById(id);
+let r,current=0,playing=true,previous=performance.now(),listKey='';
+const labels={...OpenPlayerProfiles.actions,'coop.follow@1':'跟随','coop.hold@1':'等待','coop.rally@1':'集合',stop:'紧急停止',resume:'继续'};
+Object.assign(labels,{pass:"待命",turn:"转向",capture:"占领区域",fire:"开火",move:"移动"});
+const result={SUCCEEDED:'完成',FAILED:'失败',CANCELLED:'已取消',UNKNOWN:'未知'};
+const stamp=ms=>(Math.max(0,ms)/1000).toFixed(1)+' s';
+function select(i){
+ r=runs[i]; $('mc').setAttribute('aria-pressed',!i);$('st').setAttribute('aria-pressed',!!i);
+ $('heading').textContent=i?'四名 Agent 的坦克对战':'队友如何从采集切换到集合';
+ $('note').textContent=i?'蓝队重坦跟随轻坦，其余三席主动守点。切换席位可比较各自的可见范围。':'队友在转角地图跟随领队，拾取一个原木后改令集合，最后接受急停。';
+ $('seat').replaceChildren(...Array.from(new Set(r.frames.map(f=>f.id))).map(id=>new Option(id,id)));
+ $('seat').value=r.seat;$('seek').max=r.duration-r.start;
+ go(0,true);
+}
+function go(value,play=playing){current=+value;playing=play;previous=performance.now();OpenPlayerProfiles.reset();listKey='';paint()}
+function paint(){
+ let id=$('seat').value,ms=current+r.start;
+ const frame=r.frames.findLast(f=>f.id===id&&f.ms<=ms)||r.frames.find(f=>f.id===id);
+ const info=OpenPlayerProfiles.paint($('board'),frame,r.match,ms);
+ if(info){$('mapTitle').textContent=info.title;$('caption').textContent=info.caption;$('stats').textContent=info.stats}
+ $('tick').textContent='Tick '+frame.tick;
+ let visible=r.events.filter(e=>e.seat===id&&e.ms<=ms&&(e.type!=='control'||['stop','resume'].includes(e.action))).reverse();
+ let k=id+'|'+visible.length;
+ if(listKey!==k){listKey=k;$('feed').replaceChildren();
+ for(const e of visible){
+ const btn=document.createElement('button'),time=document.createElement('time'),msg=document.createElement('b'),tag=document.createElement('span');
+ time.textContent=stamp(e.ms-r.start);msg.textContent=labels[e.action]||e.action||'终局';
+ tag.textContent=e.type==='ended'?Object.entries(e.detail.score||{}).map(([n,v])=>(n==='BLUE'?'蓝':'红')+' '+v).join(' · '):result[e.status]||(e.source==='agent'?'Agent':'玩家指令');
+ if(e.type==='input')tag.textContent='输入 · Tick '+e.tick;
+ btn.append(time,msg,tag);btn.onclick=()=>go(Math.max(0,e.ms-r.start),false);$('feed').append(btn)
+ }
+ if(!visible.length)$('feed').textContent='等待首条指令…';
+ }
+ let view=frame.view,inv=view['minecraft.java@1']?.inventory;
+ $('badge').textContent=inv?'背包中的橡木原木　'+inv.oak_log+' 个':'本席位　'+id+'　·　'+(view['stereotanks.grid@1']?.self?.hp??'—')+' HP';
+ $('seek').value=current;$('clock').textContent=stamp(current)+' / '+stamp(r.duration-r.start);
+ $('play').textContent=playing?'暂停':current>=r.duration-r.start?'重播':'播放'
+}
+$('mc').onclick=()=>select(0);$('st').onclick=()=>select(1);$('home').onclick=()=>go(0,false);
+$('seat').onchange=()=>go(current);$('seek').oninput=()=>go($('seek').value,false);
+$('play').onclick=()=>go(current>=r.duration-r.start?0:current,!playing);
+window.addEventListener('resize',paint);select(0);
+setInterval(()=>{const now=performance.now();if(playing){current=Math.min(current+(now-previous)*Number($('rate').value),r.duration-r.start);if(current>=r.duration-r.start)playing=false;paint()}previous=now},80)
+</script></body></html>

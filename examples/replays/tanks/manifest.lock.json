@@ -1,0 +1,92 @@
+{
+  "match_id": "bbc492cfaa99431a",
+  "scenario": {
+    "game": "org.openplayer.stereotanks",
+    "connection": {
+      "host": "127.0.0.1",
+      "port": 15091
+    },
+    "seats": [
+      {
+        "id": "blue-light",
+        "agent": "org.openplayer.tank-baseline",
+        "team": "blue",
+        "tank": "LIGHT",
+        "leader": "blue-heavy"
+      },
+      {
+        "id": "blue-heavy",
+        "agent": "org.openplayer.squadmate",
+        "team": "blue",
+        "tank": "HEAVY",
+        "leader": "blue-light"
+      },
+      {
+        "id": "red-light",
+        "agent": "org.openplayer.tank-baseline",
+        "team": "red",
+        "tank": "LIGHT",
+        "leader": "red-heavy"
+      },
+      {
+        "id": "red-heavy",
+        "agent": "org.openplayer.tank-baseline",
+        "team": "red",
+        "tank": "HEAVY",
+        "leader": "red-light"
+      }
+    ],
+    "server_replay": "servers\\bbc492cfaa99431a\\match.json",
+    "seed": 130,
+    "ticks": 160
+  },
+  "plugins": {
+    "org.openplayer.stereotanks": {
+      "kind": "game",
+      "id": "org.openplayer.stereotanks",
+      "version": "0.1.0",
+      "protocol": "1.0",
+      "provides": [
+        "coop.squad@1",
+        "stereotanks.grid@1",
+        "stereotanks.guard@1"
+      ],
+      "requires": null,
+      "entry": [
+        "python",
+        "main.py"
+      ],
+      "schema_sha256": "c9fb9c1360d763df14c5009fe29301d071edc4768adcae4a40ad20c6344c1e8f"
+    },
+    "org.openplayer.tank-baseline": {
+      "kind": "agent",
+      "id": "org.openplayer.tank-baseline",
+      "version": "0.1.0",
+      "protocol": "1.0",
+      "provides": null,
+      "requires": [
+        "stereotanks.guard@1"
+      ],
+      "entry": [
+        "python",
+        "main.py"
+      ],
+      "schema_sha256": "475505d60225912a2a5e40843e0e5de3dc3a2ebba3dcfb9aee552fecc2b30c11"
+    },
+    "org.openplayer.squadmate": {
+      "kind": "agent",
+      "id": "org.openplayer.squadmate",
+      "version": "0.1.0",
+      "protocol": "1.0",
+      "provides": null,
+      "requires": [
+        "coop.squad@1"
+      ],
+      "entry": [
+        "python",
+        "main.py"
+      ],
+      "schema_sha256": "e3e3fbe3315eacec87973832d3ea8de69cdd9d479172dda06865d7aaf7f3ad0c"
+    }
+  }
+}

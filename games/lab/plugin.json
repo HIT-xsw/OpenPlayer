@@ -1,0 +1,48 @@
+{
+  "kind": "game",
+  "id": "demo.training",
+  "version": "0.1.0",
+  "protocol": "1.0",
+  "entry": [
+    "python",
+    "main.py"
+  ],
+  "clock": "external",
+  "provides": [
+    "coop.squad@1"
+  ],
+  "actions": {
+    "coop.follow@1": {
+      "description": "持续跟随队友",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "coop.hold@1": {
+      "description": "原地待命",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    "coop.rally@1": {
+      "description": "集合后等待",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

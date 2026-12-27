@@ -1,0 +1,49 @@
+{
+  "id": "org.openplayer.stereotanks",
+  "kind": "game",
+  "version": "0.1.0",
+  "protocol": "1.0",
+  "entry": ["python", "main.py"],
+  "clock": "external",
+  "provides": ["coop.squad@1", "stereotanks.grid@1", "stereotanks.guard@1"],
+  "config_schema": {
+    "type": "object",
+    "required": ["host", "port"],
+    "properties": {
+      "host": {"type": "string", "enum": ["127.0.0.1", "localhost"]},
+      "port": {"type": "integer", "minimum": 1, "maximum": 65535}
+    }
+  },
+  "seat_schema": {
+    "type": "object",
+    "required": ["id", "team", "tank"],
+    "properties": {
+      "id": {"type": "string", "minLength": 1},
+      "team": {"type": "string", "pattern": "^[a-zA-Z0-9_-]{1,20}$"},
+      "tank": {"type": "string", "enum": ["LIGHT", "HEAVY"]},
+      "leader": {"type": "string", "minLength": 1}
+    }
+  },
+  "actions": {
+    "coop.follow@1": {
+      "description": "跟随已绑定的同队玩家，保持一至两格，不开火。",
+      "requires": ["coop.squad@1"],
+      "parameters": {"type":"object","properties":{"target":{"type":"string","minLength":1}},"additionalProperties":false}
+    },
+    "coop.rally@1": {
+      "description": "靠近队友，连续两帧稳定到达后等待。不开火。",
+      "requires": ["coop.squad@1"],
+      "parameters": {"type":"object","properties":{"target":{"type":"string","minLength":1}},"additionalProperties":false}
+    },
+    "coop.hold@1": {
+      "description": "待命，不移动也不开火。",
+      "requires": ["coop.squad@1"],
+      "parameters": {"type":"object","additionalProperties":false}
+    },
+    "stereotanks.guard@1": {
+      "description": "前往最近的占领区防守，射线安全时攻击可见敌车。",
+      "requires": ["stereotanks.guard@1"],
+      "parameters": {"type":"object","additionalProperties":false}
+    }
+  }
+}

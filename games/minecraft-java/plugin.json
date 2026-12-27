@@ -1,0 +1,88 @@
+{
+  "kind": "game",
+  "id": "org.openplayer.minecraft-java",
+  "version": "0.1.0",
+  "protocol": "1.0",
+  "entry": [
+    "node",
+    "main.js"
+  ],
+  "provides": [
+    "coop.squad@1",
+    "minecraft.java@1",
+    "minecraft.collect@1"
+  ],
+  "clock": "external",
+  "control": "independent_client",
+  "config_schema": "game.json",
+  "seat_schema": "seat.json",
+  "fixtures": [
+    "fixtures/rally.jsonl"
+  ],
+  "actions": {
+    "coop.follow@1": {
+      "requires": ["coop.squad@1"],
+      "description": "持续跟随配对的玩家",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "enum": [
+              "p2"
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    "coop.rally@1": {
+      "requires": ["coop.squad@1"],
+      "timeout_ms": 10000,
+      "description": "在队友三格内稳定停留两次后等待",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "enum": [
+              "p2"
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    "coop.hold@1": {
+      "requires": ["coop.squad@1"],
+      "description": "撤销移动与采集并等待下一条命令",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    "minecraft.collect@1": {
+      "timeout_ms": 30000,
+      "requires": ["minecraft.collect@1"],
+      "description": "仅在授权测试区采集 1 到 3 个橡木原木",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
+          }
+        },
+        "required": [
+          "count"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

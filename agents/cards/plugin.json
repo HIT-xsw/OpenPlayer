@@ -1,0 +1,13 @@
+{
+  "kind": "agent",
+  "id": "demo.cards-player",
+  "version": "0.1.0",
+  "protocol": "1.0",
+  "entry": [
+    "python",
+    "main.py"
+  ],
+  "requires": [
+    "cards.turn@1"
+  ]
+}

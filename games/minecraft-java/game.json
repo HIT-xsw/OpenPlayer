@@ -1,0 +1,24 @@
+{
+  "type": "object",
+  "properties": {
+    "host": {
+      "type": "string",
+      "enum": [
+        "127.0.0.1"
+      ]
+    },
+    "port": {
+      "type": "integer",
+      "minimum": 1024,
+      "maximum": 65535
+    },
+    "allow_collect": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "host",
+    "port"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,39 @@
+{
+  "kind": "game",
+  "id": "demo.cards",
+  "version": "0.1.0",
+  "protocol": "1.0",
+  "entry": [
+    "python",
+    "main.py"
+  ],
+  "provides": [
+    "cards.turn@1"
+  ],
+  "clock": "turn",
+  "seat_schema": {
+    "type":"object",
+    "required":["index"],
+    "properties":{"index":{"type":"integer","minimum":0,"maximum":2}}
+  },
+  "actions": {
+    "cards.play@1": {
+      "choice_parameter": "card",
+      "description": "Choose one card from the current legal choices",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "card": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9
+          }
+        },
+        "required": [
+          "card"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}
